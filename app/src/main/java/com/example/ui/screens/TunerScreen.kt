@@ -11,6 +11,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -90,6 +91,7 @@ import com.example.data.model.RadioStation
 import com.example.data.model.ScreenOrientationMode
 import com.example.localization.LocalAppStrings
 import com.example.localization.LocalExtraStrings
+import com.example.ui.components.AutomotiveLandscapeTuner
 import com.example.ui.components.CarRadioDeck
 import com.example.ui.components.EqualizerBars
 import com.example.ui.components.FmFrequencyDial
@@ -161,11 +163,42 @@ fun TunerScreen(
         .distinct()
     val quickPicks = if (state.favorites.isNotEmpty()) state.favorites.take(12) else state.topStations.take(10)
 
-    Box(
+    BoxWithConstraints(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background),
     ) {
+        val useAutomotiveLandscape = maxWidth > maxHeight && maxWidth >= 480.dp
+        if (useAutomotiveLandscape) {
+            AutomotiveLandscapeTuner(
+                state = state,
+                dialMarkers = dialMarkers,
+                quickPicks = quickPicks,
+                onTogglePlayPause = onTogglePlayPause,
+                onPrevious = onPrevious,
+                onNext = onNext,
+                onToggleFavorite = onToggleFavorite,
+                onDialChange = onDialChange,
+                onExactFrequencySubmit = onExactFrequencySubmit,
+                onOpenCarMode = onOpenCarMode,
+                onPlayStation = onPlayStation,
+                onRetryLoad = onRetryLoad,
+                onOpenAntennaInfo = onOpenAntennaInfo,
+                onOpenCarSettings = onOpenCarSettings,
+                onOpenExplore = onOpenExplore,
+                onOpenSearch = onOpenSearch,
+                onOpenSettings = onOpenSettings,
+                onSetScreenOrientation = onSetScreenOrientation,
+                onOpenEqualizer = onOpenEqualizer,
+                onOpenSleepTimer = onOpenSleepTimer,
+                onOpenHistory = onOpenHistory,
+                onOpenNativeCarFm = onOpenNativeCarFm,
+                onDismissHandover = onDismissHandover,
+                onClearError = onClearError,
+                modifier = Modifier.fillMaxSize(),
+            )
+            return@BoxWithConstraints
+        }
         // Atmospheric night-highway hero image softly faded into the background
         Image(
             painter = painterResource(R.drawable.img_radio_horizon_1797617238968),
