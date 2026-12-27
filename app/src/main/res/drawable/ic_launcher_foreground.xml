@@ -3,6 +3,6 @@
     <item
         android:width="66dp"
         android:height="66dp"
-        android:drawable="@drawable/ondalibre_icon_fg_1797617237633"
+        android:drawable="@drawable/ic_launcher_fm_radio"
         android:gravity="center" />
 </layer-list>
