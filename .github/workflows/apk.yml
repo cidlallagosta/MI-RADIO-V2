@@ -44,9 +44,9 @@ jobs:
 
       - name: Restaurar Firma Persistente
         run: |
-          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > app/release.keystore
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > debug.keystore
 
-      - name: Configurar Firma y Versión Automática en Gradle
+      - name: Configurar Versión Automática en Gradle
         run: |
           sed -i 's/versionCode = [0-9]*/versionCode = ${{ github.run_number }}/g' app/build.gradle*
           sed -i 's/versionName = "[^"]*"/versionName = "1.0.${{ github.run_number }}"/g' app/build.gradle*
@@ -60,12 +60,10 @@ jobs:
           GITHUB_REPO_SLUG: ${{ github.repository }}
         run: ./gradlew assembleDebug
 
-      - name: Firmar APK con Keystore Persistente
+      - name: Preparar APK final
         run: |
-          BUILD_TOOLS=$(find $ANDROID_HOME/build-tools -maxdepth 1 | sort -V | tail -n 1)
           APK_PATH=$(find app/build/outputs/apk -name "*.apk" | head -n 1)
-          $BUILD_TOOLS/zipalign -p -f 4 "$APK_PATH" app-aligned.apk
-          $BUILD_TOOLS/apksigner sign --ks app/release.keystore --ks-pass pass:android --key-pass pass:android --out MiRadio-v1.0.${{ github.run_number }}.apk app-aligned.apk
+          cp "$APK_PATH" "MiRadio-v1.0.${{ github.run_number }}.apk"
 
       - name: Publicar nueva versión (Release) con APK
         uses: softprops/action-gh-release@v2
